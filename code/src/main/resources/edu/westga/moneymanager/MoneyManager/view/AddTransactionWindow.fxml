@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="450.0" prefWidth="760.0"
+	xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="edu.westga.moneymanager.MoneyManager.view.AddTransactionWindow">
+	<padding>
+		<Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+	</padding>
+	<top>
+		<Label text="Add Transaction" BorderPane.alignment="CENTER">
+			<font>
+				<Font size="18.0" />
+			</font>
+		</Label>
+	</top>
+	<center>
+		<VBox alignment="CENTER" spacing="15.0">
+			<Label fx:id="feedbackLabel" alignment="CENTER"
+				minHeight="20.0" style="-fx-font-weight: bold;" />
+			<GridPane alignment="CENTER" hgap="10.0" vgap="10.0">
+				<columnConstraints>
+					<ColumnConstraints halignment="RIGHT" />
+					<ColumnConstraints prefWidth="220.0" />
+				</columnConstraints>
+				<Label text="Amount:" GridPane.columnIndex="0"
+					GridPane.rowIndex="0" />
+				<TextField fx:id="amountInput" promptText="e.g. 25.50"
+					GridPane.columnIndex="1" GridPane.rowIndex="0" />
+				<Label text="Item:" GridPane.columnIndex="0"
+					GridPane.rowIndex="1" />
+				<TextField fx:id="itemInput" promptText="e.g. Groceries"
+					GridPane.columnIndex="1" GridPane.rowIndex="1" />
+				<Label text="Type:" GridPane.columnIndex="0"
+					GridPane.rowIndex="2" />
+				<ComboBox fx:id="typeComboBox"
+					maxWidth="1.7976931348623157E308" promptText="Choose a type"
+					GridPane.columnIndex="1" GridPane.rowIndex="2" />
+				<Label text="Category:" GridPane.columnIndex="0"
+					GridPane.rowIndex="3" />
+				<ComboBox fx:id="categoryComboBox"
+					maxWidth="1.7976931348623157E308" promptText="Choose a category"
+					GridPane.columnIndex="1" GridPane.rowIndex="3" />
+				<Label text="Recurs:" GridPane.columnIndex="0"
+					GridPane.rowIndex="4" />
+				<ComboBox fx:id="recurrenceComboBox"
+					maxWidth="1.7976931348623157E308" GridPane.columnIndex="1"
+					GridPane.rowIndex="4" />
+			</GridPane>
+			<Button defaultButton="true" mnemonicParsing="false"
+				onAction="#handleSubmit" prefWidth="100.0" text="Submit" />
+		</VBox>
+	</center>
+	<bottom>
+		<BorderPane>
+			<left>
+				<Button mnemonicParsing="false" onAction="#handleBack"
+					text="Back" />
+			</left>
+			<BorderPane.margin>
+				<Insets top="10.0" />
+			</BorderPane.margin>
+		</BorderPane>
+	</bottom>
+</BorderPane>
