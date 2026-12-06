@@ -102,6 +102,29 @@ public class LogWindow {
 	}
 
 	/**
+	 * Takes the user back to the LandingWindow when the user presses the 'Back'
+	 * button.
+	 * 
+	 * @param event the user clicking the button.
+	 * @precondition none.
+	 * @postcondition the LandingWindow is shown.
+	 */
+	@FXML
+	public void handleBack(ActionEvent event) {
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("LandingWindow.fxml"));
+			Parent root = loader.load();
+			LandingWindow landingWindow = loader.getController();
+			landingWindow.setTransactionManager(this.manager);
+
+			Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+			currentStage.setScene(new Scene(root));
+		} catch (IOException theException) {
+			theException.printStackTrace();
+		}
+	}
+
+	/**
 	 * Makes a column show one value of each transaction. The column keeps the real
 	 * value so it sorts correctly (dates by time, amounts by size) but displays it
 	 * with the formatter.

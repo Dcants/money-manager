@@ -51,6 +51,10 @@
 	</center>
 	<bottom>
 		<BorderPane>
+			<left>
+				<Button mnemonicParsing="false" onAction="#handleBack"
+					text="Back" />
+			</left>
 			<right>
 				<Button mnemonicParsing="false"
 					onAction="#handleAddTransaction" text="Add Transaction" />

@@ -18,7 +18,7 @@ import javafx.stage.Stage;
  * Code behind class for the LoginWindow fxml file.
  * 
  * @author Demetrius McCants
- * @version 1.0
+ * @version 1.1
  */
 public class LoginWindow {
 
@@ -29,8 +29,25 @@ public class LoginWindow {
 	@FXML
 	private Label errorLabel;
 
+	private TransactionManager manager;
+
 	/**
-	 * Verifies the credentials then sends the user to the LogWindow page once
+	 * Gives this window the transaction manager shared by all of the windows. Call
+	 * this right after loading the fxml file.
+	 * 
+	 * @param manager the shared transaction manager.
+	 * @precondition manager cannot be null.
+	 * @postcondition the manager is passed along to the landing page on login.
+	 */
+	public void setTransactionManager(TransactionManager manager) {
+		if (manager == null) {
+			throw new IllegalArgumentException("Manager cannot be null.");
+		}
+		this.manager = manager;
+	}
+
+	/**
+	 * Verifies the credentials then sends the user to the LandingWindow page once
 	 * confirmed.
 	 * 
 	 * @param event the use clicking the login button.
@@ -43,10 +60,10 @@ public class LoginWindow {
 
 		if (username.equals("admin") && password.equals("password123")) {
 			try {
-				FXMLLoader loader = new FXMLLoader(getClass().getResource("LogWindow.fxml"));
+				FXMLLoader loader = new FXMLLoader(getClass().getResource("LandingWindow.fxml"));
 				Parent root = loader.load();
-				LogWindow logWindow = loader.getController();
-				logWindow.setTransactionManager(new TransactionManager());
+				LandingWindow landingWindow = loader.getController();
+				landingWindow.setTransactionManager(this.manager);
 
 				Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 				currentStage.setScene(new Scene(root));
