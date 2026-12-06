@@ -4,7 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDateTime;
 
+import edu.westga.moneymanager.MoneyManager.model.Category;
+import edu.westga.moneymanager.MoneyManager.model.Recurrence;
 import edu.westga.moneymanager.MoneyManager.model.Transaction;
+import edu.westga.moneymanager.MoneyManager.model.TypeOfTransaction;
 
 /**
  * Test class for the LogWindow of the viewmodel package.
@@ -23,7 +26,7 @@ public class LogWindowViewModelTest {
     @Test
     public void testAddTransactionSuccessfullyAddsToList() {
         LogWindowViewModel viewModel = new LogWindowViewModel();
-        Transaction testTransaction = new Transaction(50.00, LocalDateTime.now(), "Groceries", "Expense");
+        Transaction testTransaction = new Transaction(50.00, LocalDateTime.now(), "Groceries", TypeOfTransaction.EXPENSE, Category.GROCERIES, Recurrence.ONE_TIME);
         
         viewModel.addTransaction(testTransaction);
         
