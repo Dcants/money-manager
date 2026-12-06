@@ -62,6 +62,8 @@ public class Transaction {
 		this.category = category;
 		this.recurs = recurs;
 	}
+	
+	
 
 	/**
 	 * Gets the amount of the transaction.

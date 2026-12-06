@@ -35,7 +35,7 @@ public class App extends Application {
 	 * @postcondition the stage has been started.
 	 */
 	public void start(Stage primaryStage) throws Exception {
-		FXMLLoader loader = new FXMLLoader(getClass().getResource("view/LoginWindow.fxml"));
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("view/LoginWindow.fxml")); //TODO change back to LoginWindow before pushing.
 		Parent root = loader.load();
 		LoginWindow loginWindow = loader.getController();
 		loginWindow.setTransactionManager(new TransactionManager());
