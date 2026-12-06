@@ -1,10 +1,13 @@
 package edu.westga.moneymanager.MoneyManager.view;
 
 import java.io.IOException;
+
+import edu.westga.moneymanager.MoneyManager.model.TransactionManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -27,7 +30,9 @@ public class LoginWindow {
 	private Label errorLabel;
 
 	/**
-	 * Verifies the credentials then sends the user to the LogWindow page once confirmed.
+	 * Verifies the credentials then sends the user to the LogWindow page once
+	 * confirmed.
+	 * 
 	 * @param event the use clicking the login button.
 	 * @precondition none.
 	 * @postcondition the user is either told to try again or sent to the next page.
@@ -39,8 +44,12 @@ public class LoginWindow {
 		if (username.equals("admin") && password.equals("password123")) {
 			try {
 				FXMLLoader loader = new FXMLLoader(getClass().getResource("LogWindow.fxml"));
+				Parent root = loader.load();
+				LogWindow logWindow = loader.getController();
+				logWindow.setTransactionManager(new TransactionManager());
+
 				Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-				currentStage.setScene(new Scene(loader.load()));
+				currentStage.setScene(new Scene(root));
 			} catch (IOException theException) {
 				theException.printStackTrace();
 			}

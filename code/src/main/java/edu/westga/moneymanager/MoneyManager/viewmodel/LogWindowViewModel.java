@@ -7,46 +7,39 @@ import javafx.collections.ObservableList;
 
 /**
  * Manages the model of the view for the LogWindow.
- * 
+ *
  * @author Demetrius McCants
- * @version 1.0
+ * @version 1.1
  */
 public class LogWindowViewModel {
 	private TransactionManager manager;
 	private ObservableList<Transaction> observableLog;
 
 	/**
-	 * Instantiates the manager and log fields.
-	 * 
-	 * @precondition none.
-	 * @postcondition the LogWindowViewModel is made.
+	 * Creates the view model using the transaction manager that is shared between
+	 * all of the windows, so the log shows every transaction added so far.
+	 *
+	 * @param manager the shared transaction manager.
+	 * @precondition manager cannot be null.
+	 * @postcondition the LogWindowViewModel is made and the log holds the manager's
+	 *                transactions.
 	 */
-	public LogWindowViewModel() {
-		this.manager = new TransactionManager();
+	public LogWindowViewModel(TransactionManager manager) {
+		if (manager == null) {
+			throw new IllegalArgumentException("Manager cannot be null.");
+		}
+		this.manager = manager;
 		this.observableLog = FXCollections.observableArrayList(this.manager.getTransactions());
-
 	}
 
 	/**
 	 * Gets the observable log.
-	 * 
+	 *
 	 * @precondition none.
 	 * @return the observable log.
 	 */
 	public ObservableList<Transaction> getObservableLog() {
 		return this.observableLog;
-	}
-
-	/**
-	 * Adds transactions and updates the observable list.
-	 * 
-	 * @param transaction the transaction to be added.
-	 * @precondition transaction cannot be null.
-	 * @postcondition the transaction is added and the list is updated.
-	 */
-	public void addTransaction(Transaction transaction) {
-		this.manager.addTransaction(transaction);
-		this.observableLog.setAll(this.manager.getTransactions());
 	}
 
 }

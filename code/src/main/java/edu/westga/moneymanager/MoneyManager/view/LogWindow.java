@@ -1,98 +1,125 @@
 package edu.westga.moneymanager.MoneyManager.view;
 
-import edu.westga.moneymanager.MoneyManager.model.Transaction;
-import edu.westga.moneymanager.MoneyManager.viewmodel.LogWindowViewModel;
-import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-import javafx.event.ActionEvent;
+import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.function.Function;
+
+import edu.westga.moneymanager.MoneyManager.model.Category;
+import edu.westga.moneymanager.MoneyManager.model.Recurrence;
+import edu.westga.moneymanager.MoneyManager.model.Transaction;
+import edu.westga.moneymanager.MoneyManager.model.TransactionManager;
+import edu.westga.moneymanager.MoneyManager.model.TypeOfTransaction;
+import edu.westga.moneymanager.MoneyManager.viewmodel.LogWindowViewModel;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.stage.Stage;
 
 /**
  * Provides the view for the log of transactions.
  * 
  * @author Demetrius McCants
- * @version 1.0
+ * @version 1.1
  */
 public class LogWindow {
 	@FXML
-	private ListView<Transaction> logListView;
+	private TableView<Transaction> logTable;
 	@FXML
+	private TableColumn<Transaction, LocalDateTime> dateColumn;
+	@FXML
+	private TableColumn<Transaction, String> itemColumn;
+	@FXML
+	private TableColumn<Transaction, Double> amountColumn;
+	@FXML
+	private TableColumn<Transaction, TypeOfTransaction> typeColumn;
+	@FXML
+	private TableColumn<Transaction, Category> categoryColumn;
+	@FXML
+	private TableColumn<Transaction, Recurrence> recurrenceColumn;
+
+	private TransactionManager manager;
 	private LogWindowViewModel logViewModel;
-	@FXML
-	private TextField amountInput;
-	@FXML
-	private TextField descriptionInput;
-	@FXML
-	private Label errorLabel;
 
 	/**
-	 * Instantiates the fields.
+	 * Sets up what each column of the table shows.
 	 * 
 	 * @precondition none.
-	 * @postcondition the fields are instantiated.
+	 * @postcondition each column shows one feature of a transaction.
 	 */
 	@FXML
 	public void initialize() {
-		this.logViewModel = new LogWindowViewModel();
-		this.logListView.setItems(this.logViewModel.getObservableLog());
+		this.setUpColumn(this.dateColumn, Transaction::getDateTime, DisplayFormat::formatDateTime);
+		this.setUpColumn(this.itemColumn, Transaction::getItem, item -> item);
+		this.setUpColumn(this.amountColumn, Transaction::getAmount, DisplayFormat::formatMoney);
+		this.setUpColumn(this.typeColumn, Transaction::getType, DisplayFormat::formatEnum);
+		this.setUpColumn(this.categoryColumn, Transaction::getCategory, DisplayFormat::formatEnum);
+		this.setUpColumn(this.recurrenceColumn, Transaction::getRecurrence, DisplayFormat::formatEnum);
 	}
 
 	/**
-	 * Adds the income to the transaction log when the user pressed the 'Add Income'
-	 * button.
+	 * Gives this window the transaction manager shared by all of the windows and
+	 * fills the table with its transactions. Call this right after loading the fxml
+	 * file.
 	 * 
-	 * @param event the user clicking the button
-	 * @precondition none.
-	 * @postcondition the income is added.
+	 * @param manager the shared transaction manager.
+	 * @precondition manager cannot be null.
+	 * @postcondition the table shows every transaction in the manager.
 	 */
-	public void handleAddIncome(ActionEvent event) {
+	public void setTransactionManager(TransactionManager manager) {
+		this.logViewModel = new LogWindowViewModel(manager);
+		this.manager = manager;
+		this.logTable.setItems(this.logViewModel.getObservableLog());
+	}
+
+	/**
+	 * Takes the user to the AddTransactionWindow when the user presses the 'Add
+	 * Transaction' button.
+	 * 
+	 * @param event the user clicking the button.
+	 * @precondition none.
+	 * @postcondition the AddTransactionWindow is shown.
+	 */
+	@FXML
+	public void handleAddTransaction(ActionEvent event) {
 		try {
-			double amount = Double.parseDouble(this.amountInput.getText());
-			String description = this.descriptionInput.getText();
-			LocalDateTime time = LocalDateTime.now();
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("AddTransactionWindow.fxml"));
+			Parent root = loader.load();
+			AddTransactionWindow addTransactionWindow = loader.getController();
+			addTransactionWindow.setTransactionManager(this.manager);
 
-			Transaction newIncome = new Transaction(amount, time, description, "Income");
-			this.logViewModel.addTransaction(newIncome);
-
-			this.amountInput.clear();
-			this.descriptionInput.clear();
-			this.errorLabel.setText("");
-
-		} catch (NumberFormatException error) {
-			this.errorLabel.setText("Amount must be a valid number!");
-		} catch (IllegalArgumentException error) {
-			this.errorLabel.setText(error.getMessage());
+			Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+			currentStage.setScene(new Scene(root));
+		} catch (IOException theException) {
+			theException.printStackTrace();
 		}
 	}
 
 	/**
-	 * Adds the expense to the transaction log when the user pressed the 'Add
-	 * Expense' button.
-	 * 
-	 * @param event the user clicking the button
-	 * @precondition none.
-	 * @postcondition the expense is added.
+	 * Makes a column show one value of each transaction. The column keeps the real
+	 * value so it sorts correctly (dates by time, amounts by size) but displays it
+	 * with the formatter.
 	 */
-	public void handleAddExpense(ActionEvent event) {
-		try {
-			double amount = Double.parseDouble(this.amountInput.getText());
-			String description = this.descriptionInput.getText();
-			LocalDateTime time = LocalDateTime.now();
-
-			Transaction newExpense = new Transaction(amount, time, description, "Expense");
-			this.logViewModel.addTransaction(newExpense);
-
-			this.amountInput.clear();
-			this.descriptionInput.clear();
-			this.errorLabel.setText("");
-
-		} catch (NumberFormatException error) {
-			this.errorLabel.setText("Amount must be a valid number!");
-		} catch (IllegalArgumentException error) {
-			this.errorLabel.setText(error.getMessage());
-		}
+	private <T> void setUpColumn(TableColumn<Transaction, T> column, Function<Transaction, T> getValue,
+			Function<T, String> format) {
+		column.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<T>(getValue.apply(cellData.getValue())));
+		column.setCellFactory(theColumn -> new TableCell<Transaction, T>() {
+			@Override
+			protected void updateItem(T value, boolean empty) {
+				super.updateItem(value, empty);
+				if (empty || value == null) {
+					this.setText(null);
+				} else {
+					this.setText(format.apply(value));
+				}
+			}
+		});
 	}
 
 }
