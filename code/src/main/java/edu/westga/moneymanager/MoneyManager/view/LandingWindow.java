@@ -70,7 +70,17 @@ public class LandingWindow {
 	 */
 	@FXML
 	public void handleViewBreakdown(ActionEvent event) {
-		// The breakdown window is not built yet.
+		try {
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("ViewBreakdownWindow.fxml"));
+			Parent root = loader.load();
+			ViewBreakdownWindow breakdown = loader.getController();
+			breakdown.setTransactionManager(this.manager);
+
+			Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+			currentStage.setScene(new Scene(root));
+		} catch (IOException theException) {
+			theException.printStackTrace();
+		}
 	}
 
 	/**

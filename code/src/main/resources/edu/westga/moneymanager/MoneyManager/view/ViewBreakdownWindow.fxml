@@ -5,15 +5,15 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.AnchorPane?>
 
-
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="edu.westga.moneymanager.MoneyManager.view.ViewBreakdownWindow">
+<AnchorPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.westga.moneymanager.MoneyManager.view.ViewBreakdownWindow">
    <children>
       <AnchorPane layoutX="-8.0" prefHeight="300.0" prefWidth="392.0">
          <children>
             <Button fx:id="backBtn" layoutX="14.0" layoutY="223.0" mnemonicParsing="false" onAction="#OnBackBtn_Click" text="Back" />
             <PieChart fx:id="pieChart" layoutX="8.0" layoutY="39.0" prefHeight="156.0" prefWidth="384.0" title="View by category" />
-            <ComboBox fx:id="PeriodCmb" layoutX="121.0" layoutY="195.0" onAction="#PeriodChanged" prefWidth="150.0" promptText="Peroid:" />
+            <ComboBox fx:id="yearCmb" layoutX="223.0" layoutY="196.0" onAction="#yearChanged" prefHeight="26.0" prefWidth="95.0" promptText="Year:" />
             <ComboBox fx:id="TypeCmb" layoutX="121.0" layoutY="236.0" onAction="#TypeChanged" prefWidth="150.0" promptText="Type:" />
+            <ComboBox fx:id="monthCmb" layoutX="100.0" layoutY="196.0" onAction="#monthChanged" prefHeight="26.0" prefWidth="95.0" promptText="Month" />
          </children>
       </AnchorPane>
    </children>
