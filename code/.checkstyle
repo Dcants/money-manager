@@ -4,7 +4,7 @@
   <local-check-config name="CS1302" location="https://www.westga.edu/~morsega/1302/UWG_checks139.xml" type="remote" description="">
     <additional-data name="cache-file" value="false"/>
   </local-check-config>
-  <fileset name="all" enabled="true" check-config-name="CS1302" local="false">
+  <fileset name="all" enabled="true" check-config-name="CS1302" local="true">
     <file-match-pattern match-pattern="." include-pattern="true"/>
   </fileset>
 </fileset-config>

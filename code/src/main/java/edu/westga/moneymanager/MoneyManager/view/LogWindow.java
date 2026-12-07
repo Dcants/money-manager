@@ -1,6 +1,7 @@
 package edu.westga.moneymanager.MoneyManager.view;
 
 import java.io.IOException;
+
 import java.time.LocalDateTime;
 import java.util.function.Function;
 
@@ -112,6 +113,7 @@ public class LogWindow {
 	@FXML
 	public void handleBack(ActionEvent event) {
 		try {
+
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("LandingWindow.fxml"));
 			Parent root = loader.load();
 			LandingWindow landingWindow = loader.getController();
@@ -120,7 +122,7 @@ public class LogWindow {
 			Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 			currentStage.setScene(new Scene(root));
 		} catch (IOException theException) {
-			theException.printStackTrace();
+			theException.printStackTrace();			
 		}
 	}
 
@@ -129,6 +131,7 @@ public class LogWindow {
 	 * value so it sorts correctly (dates by time, amounts by size) but displays it
 	 * with the formatter.
 	 */
+
 	private <T> void setUpColumn(TableColumn<Transaction, T> column, Function<Transaction, T> getValue,
 			Function<T, String> format) {
 		column.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<T>(getValue.apply(cellData.getValue())));

@@ -62,7 +62,7 @@ public class Transaction {
 		this.category = category;
 		this.recurs = recurs;
 	}
-
+	
 	/**
 	 * Gets the amount of the transaction.
 	 *
@@ -132,7 +132,7 @@ public class Transaction {
 	public String toString() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a");
 		String formattedDate = this.dateTime.format(formatter);
-		return  "[" + this.recurs + "]" + "[" + this.category +"]" + "[" + this.type + "] " + formattedDate + " | $" + this.amount + " - " + this.item;
+		return  "[" + this.recurs + "]" + "[" + this.category + "]" + "[" + this.type + "] " + formattedDate + " | $" + this.amount + " - " + this.item;
 	}
 
 }
