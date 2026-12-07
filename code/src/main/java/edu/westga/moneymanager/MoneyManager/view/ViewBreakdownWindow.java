@@ -18,47 +18,52 @@ import javafx.scene.control.ComboBox;
 import javafx.stage.Stage;
 
 /**
- * Window the for ViewBreakdown
- * Breaks down transactions by category, and displays them on a pie chart
- * The type of transaction and recurrence can be specified.
+ * Window the for ViewBreakdown Breaks down transactions by category, and
+ * displays them on a pie chart The type of transaction and recurrence can be
+ * specified.
+ * 
  * @author Andrew Sgubin
  * @version 1.0
  */
 public class ViewBreakdownWindow {
 
+	private ViewBreakdownWindowViewModel viewBreakdownWindowViewModel;
+
+	private TransactionManager manager;
+
+	@FXML
+	private ComboBox<TypeOfTransaction> typeCmb;
+
+	@FXML
+	private Button backBtn;
+
+	@FXML
+	private PieChart pieChart;
+
+	@FXML
+	private ComboBox<Integer> yearCmb;
+
+	@FXML
+	private ComboBox<Month> monthCmb;
+
+	/**
+	 * initializes the view breakdown window
+	 * 
+	 * @precondition none
+	 */
 	@FXML
 	public void initialize() {
-		this.TypeCmb.getItems().addAll(TypeOfTransaction.values());
+		this.typeCmb.getItems().addAll(TypeOfTransaction.values());
 		this.monthCmb.getItems().addAll(Month.values());
 		int currentYear = Year.now().getValue();
-        for (int year = currentYear; year >= currentYear - 5; year--) {
-            this.yearCmb.getItems().add(year);
-        }
+		for (int year = currentYear; year >= currentYear - 5; year--) {
+			this.yearCmb.getItems().add(year);
+		}
 
 	}
-	
-	private ViewBreakdownWindowViewModel viewBreakdownWindowViewModel;
-	
-	private TransactionManager manager;
-	
-	
+
 	@FXML
-    private ComboBox<TypeOfTransaction> TypeCmb;
-
-    @FXML
-    private Button backBtn;
-
-    @FXML
-    private PieChart pieChart;
-
-    @FXML
-    private ComboBox<Integer> yearCmb;
-    
-    @FXML
-    private ComboBox<Month> monthCmb;
-
-    @FXML
-    void OnBackBtn_Click(ActionEvent event) {
+	void onBackBtnClick(ActionEvent event) {
 		try {
 
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("LandingWindow.fxml"));
@@ -69,40 +74,45 @@ public class ViewBreakdownWindow {
 			Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 			currentStage.setScene(new Scene(root));
 		} catch (IOException theException) {
-			theException.printStackTrace();			
+			theException.printStackTrace();
 		}
-    }
+	}
 
-    @FXML
-    void TypeChanged(ActionEvent event) {
-    	if (this.viewBreakdownWindowViewModel != null) {
-    		this.viewBreakdownWindowViewModel.setTypeOfTransaction(this.TypeCmb.getValue());
-    		this.updateBreakdown();
-    	}
-    }
+	@FXML
+	void typeChanged(ActionEvent event) {
+		if (this.viewBreakdownWindowViewModel != null) {
+			this.viewBreakdownWindowViewModel.setTypeOfTransaction(this.typeCmb.getValue());
+			this.updateBreakdown();
+		}
+	}
 
-    @FXML
-    void monthChanged(ActionEvent event) {
-    	if (this.viewBreakdownWindowViewModel != null) {
-    		this.viewBreakdownWindowViewModel.setMonth(this.monthCmb.getValue());
-    		this.updateBreakdown();
-    	}
-    }
+	@FXML
+	void monthChanged(ActionEvent event) {
+		if (this.viewBreakdownWindowViewModel != null) {
+			this.viewBreakdownWindowViewModel.setMonth(this.monthCmb.getValue());
+			this.updateBreakdown();
+		}
+	}
 
-    @FXML
-    void yearChanged(ActionEvent event) {
-    	if (this.viewBreakdownWindowViewModel != null) {
-    		this.viewBreakdownWindowViewModel.setYear(this.yearCmb.getValue());
-    		this.updateBreakdown();
-    	}
-    }
+	@FXML
+	void yearChanged(ActionEvent event) {
+		if (this.viewBreakdownWindowViewModel != null) {
+			this.viewBreakdownWindowViewModel.setYear(this.yearCmb.getValue());
+			this.updateBreakdown();
+		}
+	}
 
-    private void updateBreakdown() {
-    	this.pieChart.setData(this.viewBreakdownWindowViewModel.getCategoryBreakdownData());
-    	TypeOfTransaction selectedType = this.TypeCmb.getValue();
-    	this.pieChart.setTitle(selectedType != null ? selectedType + " Breakdown" : "All Transactions Breakdown");
-    }
-	 /**
+	private void updateBreakdown() {
+		this.pieChart.setData(this.viewBreakdownWindowViewModel.getCategoryBreakdownData());
+		TypeOfTransaction selectedType = this.typeCmb.getValue();
+		String title = "All Transactions Breakdown";
+		if (selectedType != null) {
+			title = selectedType + " Breakdown";
+		}
+		this.pieChart.setTitle(title);
+	}
+
+	/**
 	 * Gives this window the transaction manager shared by all of the windows and
 	 * fills the table with its transactions. Call this right after loading the fxml
 	 * file.
@@ -112,13 +122,12 @@ public class ViewBreakdownWindow {
 	 * @postcondition the table shows every transaction in the manager.
 	 */
 	public void setTransactionManager(TransactionManager manager) {
-		 this.viewBreakdownWindowViewModel = new ViewBreakdownWindowViewModel(manager);
-		 this.manager = manager;
-			
-		 this.TypeCmb.setValue(TypeOfTransaction.EXPENSE);
-	 	 this.viewBreakdownWindowViewModel.setTypeOfTransaction(TypeOfTransaction.EXPENSE);
-	 	 this.updateBreakdown();
-	}
+		this.viewBreakdownWindowViewModel = new ViewBreakdownWindowViewModel(manager);
+		this.manager = manager;
 
+		this.typeCmb.setValue(TypeOfTransaction.EXPENSE);
+		this.viewBreakdownWindowViewModel.setTypeOfTransaction(TypeOfTransaction.EXPENSE);
+		this.updateBreakdown();
+	}
 
 }

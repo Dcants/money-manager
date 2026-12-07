@@ -103,11 +103,7 @@ public class TransactionManager {
 	    double total = 0;
 		for (Transaction transaction : this.transactions) {
 		    if (transaction.getDateTime().getYear() == year) {
-				if (transaction.getType() == TypeOfTransaction.INCOME) {
-				    total += transaction.getAmount();
-				} else {
-				    total -= transaction.getAmount();
-				}
+				total = this.calculateMonthlyTotal(total, transaction);
 			}
 		}
 		return total;
@@ -124,12 +120,17 @@ public class TransactionManager {
 	    double total = 0;
 		for (Transaction transaction : this.transactions) {
 		    if (YearMonth.from(transaction.getDateTime()).equals(month)) {
-				if (transaction.getType() == TypeOfTransaction.INCOME) {
-				    total += transaction.getAmount();
-				} else {
-				    total -= transaction.getAmount();
-				}
+				total = this.calculateMonthlyTotal(total, transaction);
 			}
+		}
+		return total;
+	}
+
+	private double calculateMonthlyTotal(double total, Transaction transaction) {
+		if (transaction.getType() == TypeOfTransaction.INCOME) {
+		    total += transaction.getAmount();
+		} else {
+		    total -= transaction.getAmount();
 		}
 		return total;
 	}
@@ -208,11 +209,10 @@ public class TransactionManager {
 			if (aMatches == bMatches) {
 			    return 0;
 			}
-			return aMatches ? -1 : 1;
+			if (aMatches) {
+			    return -1;
+			}
+			return 1;
 		});
 	}
-
-
-
-
 }
